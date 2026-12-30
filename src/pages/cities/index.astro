@@ -1,25 +1,56 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 
 const cities = [
-  { name: "Austin, TX", slug: "austin-tx" },
-  { name: "Denver, CO", slug: "denver-co" },
-  { name: "Dallas–Fort Worth, TX", slug: "dallas-fort-worth-tx" },
-  { name: "Fairfax / Northern Virginia", slug: "fairfax-northern-virginia" },
-  { name: "Nashville, TN", slug: "nashville-tn" },
-  { name: "Jacksonville, FL", slug: "jacksonville-fl" },
+  { name: "Austin, TX", slug: "austin-tx", companies: 4 },
+  { name: "Denver, CO", slug: "denver-co", companies: 4 },
+  { name: "Dallas–Fort Worth, TX", slug: "dallas-fort-worth-tx", companies: 4 },
+  { name: "Fairfax, VA", slug: "fairfax-northern-virginia", companies: 5 },
+  { name: "Nashville, TN", slug: "nashville-tn", companies: 3 },
+  { name: "Jacksonville, FL", slug: "jacksonville-fl", companies: 3 },
 ];
 ---
 
-<BaseLayout title="All Cities | Home Staging Directory">
-  <h1 class="text-3xl font-bold mb-8">Home Staging by City</h1>
-  <ul class="space-y-3">
-    {cities.map(city => (
-      <li>
-        <a href={`/cities/${city.slug}`} class="text-indigo-600 hover:underline text-lg">
-          {city.name}
+<BaseLayout title="Home Staging Directory | Find Local Home Stagers Near You">
+  <!-- Hero -->
+  <section class="text-center mb-16">
+    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-5">
+      Find Trusted Local<br class="hidden sm:block" /> Home Staging Companies
+    </h1>
+    <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-8">
+      Compare verified home stagers in your city. Get your listing market-ready faster and for more money.
+    </p>
+    <a href="/cities" class="inline-flex items-center justify-center px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition shadow-sm">
+      Browse All Cities
+    </a>
+  </section>
+
+  <!-- City grid -->
+  <section>
+    <h2 class="text-2xl font-semibold text-slate-900 mb-6">Browse by City</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {cities.map(city => (
+        <a href={`/cities/${city.slug}`} class="group block p-6 bg-white rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all duration-200">
+          <h3 class="text-lg font-semibold text-indigo-700 group-hover:text-indigo-800 transition">
+            {city.name}
+          </h3>
+          <p class="text-sm text-slate-500 mt-1.5">{city.companies}+ companies listed</p>
+          <span class="inline-block mt-4 text-sm font-medium text-indigo-600 group-hover:underline">
+            View stagers →
+          </span>
         </a>
-      </li>
-    ))}
-  </ul>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mt-20 text-center bg-indigo-50 rounded-2xl p-10 border border-indigo-100">
+    <h2 class="text-2xl font-semibold text-slate-900 mb-3">Are you a home stager?</h2>
+    <p class="text-slate-600 mb-6 max-w-lg mx-auto">
+      Get listed for free and reach homeowners and agents searching in your market.
+    </p>
+    <a href="/add-your-company" class="inline-flex items-center justify-center px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition">
+      Add Your Company
+    </a>
+  </section>
 </BaseLayout>
