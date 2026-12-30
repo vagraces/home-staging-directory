@@ -1,0 +1,15 @@
+# Cloudflare Pages / Workers configuration
+# Docs: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
+
+name = "home-staging-directory"
+compatibility_date = "2024-11-01"
+
+# For Cloudflare Pages the main deployment is usually done via the dashboard
+# or `npx wrangler pages deploy dist`.
+# This file is useful if you later add Pages Functions or want local preview.
+
+[site]
+bucket = "./dist"
+
+# Optional: if you add Pages Functions later
+# pages_build_output_dir = "dist"

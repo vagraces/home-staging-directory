@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const cities = [
+  { name: "Austin, TX", slug: "austin-tx" },
+  { name: "Denver, CO", slug: "denver-co" },
+  { name: "Dallas–Fort Worth, TX", slug: "dallas-fort-worth-tx" },
+  { name: "Fairfax / Northern Virginia", slug: "fairfax-northern-virginia" },
+  { name: "Nashville, TN", slug: "nashville-tn" },
+  { name: "Jacksonville, FL", slug: "jacksonville-fl" },
+];
+---
+
+<BaseLayout title="All Cities | Home Staging Directory">
+  <h1 class="text-3xl font-bold mb-8">Home Staging by City</h1>
+  <ul class="space-y-3">
+    {cities.map(city => (
+      <li>
+        <a href={`/cities/${city.slug}`} class="text-indigo-600 hover:underline text-lg">
+          {city.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
