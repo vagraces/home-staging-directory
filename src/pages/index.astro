@@ -1,13 +1,25 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const cities = [
-  { name: "Austin, TX", slug: "austin-tx", companies: 4 },
-  { name: "Denver, CO", slug: "denver-co", companies: 4 },
-  { name: "Dallas–Fort Worth, TX", slug: "dallas-fort-worth-tx", companies: 4 },
-  { name: "Fairfax, VA", slug: "fairfax-northern-virginia", companies: 5 },
-  { name: "Nashville, TN", slug: "nashville-tn", companies: 3 },
-  { name: "Jacksonville, FL", slug: "jacksonville-fl", companies: 3 },
+const allCities = [
+  { name: "Atlanta, GA", slug: "atlanta-ga", companies: 5, state: "GA" },
+  { name: "Austin, TX", slug: "austin-tx", companies: 4, state: "TX" },
+  { name: "Baltimore, MD", slug: "baltimore-md", companies: 5, state: "MD" },
+  { name: "Bridgeport, CT", slug: "bridgeport-ct", companies: 5, state: "CT" },
+  { name: "Columbus, OH", slug: "columbus-oh", companies: 5, state: "OH" },
+  { name: "Dallas–Fort Worth, TX", slug: "dallas-fort-worth-tx", companies: 4, state: "TX" },
+  { name: "Denver, CO", slug: "denver-co", companies: 4, state: "CO" },
+  { name: "Detroit, MI", slug: "detroit-mi", companies: 5, state: "MI" },
+  { name: "Fairfax, VA", slug: "fairfax-northern-virginia", companies: 5, state: "VA" },
+  { name: "Huntsville, AL", slug: "huntsville-al", companies: 5, state: "AL" },
+  { name: "Jacksonville, FL", slug: "jacksonville-fl", companies: 3, state: "FL" },
+  { name: "Los Angeles, CA", slug: "los-angeles-ca", companies: 5, state: "CA" },
+  { name: "Minneapolis, MN", slug: "minneapolis-mn", companies: 5, state: "MN" },
+  { name: "Nashville, TN", slug: "nashville-tn", companies: 3, state: "TN" },
+  { name: "Newark, NJ", slug: "newark-nj", companies: 5, state: "NJ" },
+  { name: "Philadelphia, PA", slug: "philadelphia-pa", companies: 5, state: "PA" },
+  { name: "Portland, OR", slug: "portland-or", companies: 5, state: "OR" },
+  { name: "Seattle, WA", slug: "seattle-wa", companies: 5, state: "WA" },
 ];
 ---
 
@@ -27,9 +39,10 @@ const cities = [
 
   <!-- City grid -->
   <section>
-    <h2 class="text-2xl font-semibold text-slate-900 mb-6">Browse by City</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {cities.map(city => (
+    <h2 class="text-2xl font-semibold text-slate-900 mb-2">Browse by City</h2>
+    <p id="location-note" class="text-sm text-slate-500 mb-6 hidden">Showing cities near you</p>
+    <div id="city-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {allCities.slice(0, 6).map(city => (
         <a href={`/cities/${city.slug}`} class="group block p-6 bg-white rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all duration-200">
           <h3 class="text-lg font-semibold text-indigo-700 group-hover:text-indigo-800 transition">
             {city.name}
@@ -53,4 +66,49 @@ const cities = [
       Add Your Company
     </a>
   </section>
+
+  <script define:vars={{ allCities }}>
+    async function showLocalCities() {
+      try {
+        const res = await fetch('https://ipapi.co/json/');
+        if (!res.ok) return;
+        const data = await res.json();
+        const userState = data.region_code; // e.g. "TX", "CA"
+
+        if (!userState) return;
+
+        // Prioritize cities in the user's state, then others
+        const sorted = [...allCities].sort((a, b) => {
+          const aMatch = a.state === userState ? 0 : 1;
+          const bMatch = b.state === userState ? 0 : 1;
+          return aMatch - bMatch;
+        });
+
+        const grid = document.getElementById('city-grid');
+        const note = document.getElementById('location-note');
+        if (!grid) return;
+
+        grid.innerHTML = sorted.slice(0, 6).map(city => `
+          <a href="/cities/${city.slug}" class="group block p-6 bg-white rounded-xl border border-slate-200 hover:border-indigo-300 hover:shadow-md transition-all duration-200">
+            <h3 class="text-lg font-semibold text-indigo-700 group-hover:text-indigo-800 transition">
+              ${city.name}
+            </h3>
+            <p class="text-sm text-slate-500 mt-1.5">${city.companies}+ companies listed</p>
+            <span class="inline-block mt-4 text-sm font-medium text-indigo-600 group-hover:underline">
+              View stagers →
+            </span>
+          </a>
+        `).join('');
+
+        if (note && sorted[0].state === userState) {
+          note.textContent = `Showing cities near you (${data.region || userState})`;
+          note.classList.remove('hidden');
+        }
+      } catch (e) {
+        // Silently fall back to default order
+      }
+    }
+
+    showLocalCities();
+  </script>
 </BaseLayout>
