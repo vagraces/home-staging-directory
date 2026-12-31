@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://findhomestagers.com/sitemap-index.xml
