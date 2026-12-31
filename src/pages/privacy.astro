@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Privacy Policy';
+const description = 'Privacy Policy for FindHomeStagers.com.';
+---
+
+<BaseLayout title={title} description={description}>
+  <main class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold mb-6">Privacy Policy</h1>
+    <p class="text-sm text-slate-600 mb-8">Effective Date: January 1, 2027</p>
+
+    <div class="prose prose-slate max-w-none space-y-6">
+      <section>
+        <h2 class="text-xl font-semibold mt-8 mb-3">Information We Collect</h2>
+        <p>Through our “Add Your Company” form (available only to non-California companies), we may collect:</p>
+        <ul class="list-disc pl-6">
+          <li>Name</li>
+          <li>Email address</li>
+          <li>Phone number</li>
+          <li>Company name</li>
+          <li>City / location</li>
+          <li>Website</li>
+          <li>Message or additional details</li>
+        </ul>
+        <p>We do <strong>not</strong> accept or collect form submissions from California companies. For California cities, we only display publicly available business information found online.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold mt-8 mb-3">How We Use Information</h2>
+        <p>We use submitted information solely to review and potentially add non-California company listings to the directory. We do not sell personal information.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold mt-8 mb-3">Third Parties</h2>
+        <p>We use Cloudflare for website hosting, DNS, and Web Analytics. Cloudflare Web Analytics is privacy-first and does not use cookies or collect personal identifiers for tracking purposes.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold mt-8 mb-3">Do Not Track</h2>
+        <p>We do not track users across third-party websites. We do not respond to browser “Do Not Track” signals because we do not engage in cross-site tracking.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold mt-8 mb-3">California Companies</h2>
+        <p>We do not collect personally identifiable information through our form from California companies. California city pages display only publicly available business information.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold mt-8 mb-3">Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time. Material changes will be reflected by updating the effective date at the top of this page. Continued use of the site after an update constitutes acceptance of the revised policy.</p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-semibold mt-8 mb-3">Contact</h2>
+        <p>Questions about this Privacy Policy can be sent through the contact methods listed on the site.</p>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
