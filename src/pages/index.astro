@@ -23,7 +23,27 @@ const allCities = [
 ];
 ---
 
-<BaseLayout title="Home Staging Directory | Find Local Home Stagers Near You">
+<BaseLayout title="Home Staging Directory | Find Local Home Stagers Near You" description="Find trusted local home staging companies near you. Compare services, reviews, and get your home market-ready faster.">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Home Staging Directory",
+    "url": "https://findhomestagers.com",
+    "description": "Find trusted local home staging companies near you. Compare services, reviews, and get your home market-ready faster.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://findhomestagers.com/cities?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Home Staging Directory",
+    "url": "https://findhomestagers.com",
+    "description": "Directory of local home staging companies across major U.S. cities."
+  })} />
+
   <!-- Hero -->
   <section class="text-center mb-16">
     <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-5">

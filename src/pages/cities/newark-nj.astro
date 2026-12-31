@@ -7,57 +7,129 @@ const companies = allCompanies
   .filter(c => c.data.citySlug === 'newark-nj')
   .sort((a, b) => (b.data.featured ? 1 : 0) - (a.data.featured ? 1 : 0));
 
-const pageTitle = "Home Staging Companies in Newark, NJ | Local Home Stagers";
-const pageDescription = "Find trusted home staging companies in Newark, NJ. Compare local stagers for vacant and occupied homes with ratings and contact info.";
+const pageTitle = "Home Staging Companies in Newark, NJ";
+const pageDescription = "Compare trusted home staging companies in Newark, NJ. See ratings, services, service areas, and contact info for local stagers helping homes sell faster.";
+const cityName = "Newark";
+const stateName = "New Jersey";
+const stateAbbr = "NJ";
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
-  <!-- JSON-LD Schema for the page -->
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    "name": pageTitle,
-    "description": pageDescription,
-    "url": "https://findhomestagers.com/cities/newark-nj",
-    "about": {
-      "@type": "City",
-      "name": "Newark",
-      "containedInPlace": { "@type": "State", "name": "New Jersey" }
+  <script type="application/ld+json" set:html={JSON.stringify([
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": pageTitle,
+      "description": pageDescription,
+      "url": "https://findhomestagers.com/cities/newark-nj"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "name": `Home Staging Companies in ${cityName}`,
+      "numberOfItems": companies.length,
+      "itemListElement": companies.map((c, i) => ({
+        "@type": "ListItem",
+        "position": i + 1,
+        "name": c.data.name,
+        "url": c.data.website || "https://findhomestagers.com/cities/newark-nj"
+      }))
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://findhomestagers.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Cities", "item": "https://findhomestagers.com/cities" },
+        { "@type": "ListItem", "position": 3, "name": `Newark, NJ`, "item": "https://findhomestagers.com/cities/newark-nj" }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does home staging cost in Newark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Home staging in Newark typically costs between $1,500 and $5,000 depending on home size, whether the property is vacant or occupied, and the length of the staging. Occupied homes are usually less expensive."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I stage a vacant or occupied home in Newark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both approaches work well in Newark. Vacant homes benefit from full furniture packages that help buyers visualize the space, while occupied homes often need decluttering, rearranging, and accessory updates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does home staging usually take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most staging projects take 1–3 days once the stager is scheduled. Preparation (decluttering and cleaning) can add more time depending on the home."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I look for when choosing a stager in Newark?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for local experience, a portfolio of recent work, clear pricing, positive reviews, and a good understanding of what buyers in the Newark market respond to."
+          }
+        }
+      ]
     }
-  })} />
+  ])} />
 
-  <h1 class="text-3xl font-bold mb-2">Home Staging Companies in Newark, NJ</h1>
-  <p class="text-gray-600 mb-8">Local professionals helping Newark-area homes sell faster and for more money. Data last verified December 2026.</p>
-  <p class="text-sm text-gray-500 mb-8"><a href="/cities" class="text-indigo-600 hover:underline">← All Cities</a> · <a href="/cities/austin-tx" class="text-indigo-600 hover:underline">Austin</a> · <a href="/cities/denver-co" class="text-indigo-600 hover:underline">Denver</a></p>
+  <nav class="text-sm text-gray-500 mb-6" aria-label="Breadcrumb">
+    <a href="/" class="hover:text-indigo-600">Home</a>
+    <span class="mx-1">/</span>
+    <a href="/cities" class="hover:text-indigo-600">Cities</a>
+    <span class="mx-1">/</span>
+    <span class="text-gray-700">Newark, NJ</span>
+  </nav>
+
+  <h1 class="text-3xl font-bold mb-4">Home Staging Companies in Newark, NJ</h1>
+
+  <div class="prose prose-indigo max-w-none mb-8">
+    <p class="text-lg text-gray-700">
+      Home staging in Newark helps sellers stand out in a competitive New Jersey market. Whether you're selling a vacant property or an occupied home, professional staging can reduce time on market and support a stronger sale price.
+    </p>
+    <p>
+      Local stagers understand buyer preferences in Newark — from the finishes and furniture styles that perform well to the neighborhoods where staging has the biggest impact. Use this directory to compare active companies by services, ratings, service areas, and contact information.
+    </p>
+    <p>
+      Most homeowners stage key rooms (living room, primary bedroom, kitchen, and dining area). Costs typically range from $1,500–$5,000 depending on home size and whether furniture rental is needed. Data last verified December 2026.
+    </p>
+  </div>
+
+  <p class="text-sm text-gray-500 mb-8">
+    <a href="/cities" class="text-indigo-600 hover:underline">← All Cities</a> · 
+    <a href="/cities/austin-tx" class="text-indigo-600 hover:underline">Austin</a> · 
+    <a href="/cities/denver-co" class="text-indigo-600 hover:underline">Denver</a> · 
+    <a href="/blog/how-much-does-home-staging-cost" class="text-indigo-600 hover:underline">Staging cost guide</a>
+  </p>
 
   <div class="space-y-6">
     {companies.map(company => {
       const data = company.data;
       return (
-        <article class="bg-white p-6 rounded-lg border border-gray-200" itemscope itemtype="https://schema.org/LocalBusiness">
+        <article class="bg-white p-6 rounded-lg border border-gray-200">
           <script type="application/ld+json" set:html={JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
             "name": data.name,
             "url": data.website || undefined,
             "telephone": data.phone || undefined,
-            "address": data.address ? {
-              "@type": "PostalAddress",
-              "streetAddress": data.address,
-              "addressLocality": "Newark",
-              "addressRegion": "NJ"
-            } : undefined,
-            "aggregateRating": data.rating ? {
-              "@type": "AggregateRating",
-              "ratingValue": data.rating,
-              "reviewCount": data.reviewCount || 1
-            } : undefined,
             "description": data.description,
             "areaServed": data.serviceAreas
           })} />
 
           <div class="flex flex-wrap items-start justify-between gap-2">
-            <h2 class="text-xl font-semibold text-indigo-700" itemprop="name">{data.name}</h2>
+            <h2 class="text-xl font-semibold text-indigo-700">{data.name}</h2>
             {data.rating && (
               <div class="text-sm text-amber-600 font-medium">
                 ★ {data.rating.toFixed(1)}
@@ -67,32 +139,28 @@ const pageDescription = "Find trusted home staging companies in Newark, NJ. Comp
           </div>
 
           {data.website && (
-            <a href={data.website} target="_blank" rel="noopener" class="text-sm text-indigo-500 hover:underline" itemprop="url">
+            <a href={data.website} target="_blank" rel="noopener" class="text-sm text-indigo-500 hover:underline">
               Visit website
             </a>
           )}
           {data.phone && (
             <p class="text-sm text-gray-600 mt-1">
-              <a href={`tel:${data.phone.replace(/\D/g, '')}`} class="hover:underline" itemprop="telephone">{data.phone}</a>
+              <a href={`tel:${data.phone.replace(/\D/g, '')}`} class="hover:underline">{data.phone}</a>
             </p>
           )}
 
-          {data.description && <p class="mt-2 text-gray-700" itemprop="description">{data.description}</p>}
+          {data.description && <p class="mt-2 text-gray-700">{data.description}</p>}
 
           <div class="mt-3 flex flex-wrap gap-2">
-            {data.services.map(s => (
+            {data.services?.map(s => (
               <span class="text-xs bg-indigo-50 text-indigo-700 px-2 py-1 rounded">{s}</span>
             ))}
           </div>
 
           {data.serviceAreas && data.serviceAreas.length > 0 && (
-            <p class="mt-2 text-sm text-gray-500">
-              Serves: {data.serviceAreas.join(", ")}
-            </p>
+            <p class="mt-2 text-sm text-gray-500">Serves: {data.serviceAreas.join(", ")}</p>
           )}
-          {data.address && (
-            <p class="mt-1 text-sm text-gray-500" itemprop="address">{data.address}</p>
-          )}
+          {data.address && <p class="mt-1 text-sm text-gray-500">{data.address}</p>}
         </article>
       );
     })}
@@ -101,4 +169,26 @@ const pageDescription = "Find trusted home staging companies in Newark, NJ. Comp
   {companies.length === 0 && (
     <p class="text-gray-500">More companies coming soon. Check back shortly.</p>
   )}
+
+  <section class="mt-12">
+    <h2 class="text-2xl font-semibold mb-4">Frequently Asked Questions</h2>
+    <div class="space-y-4">
+      <details class="bg-white p-4 rounded-lg border border-gray-200">
+        <summary class="font-medium cursor-pointer">How much does home staging cost in Newark?</summary>
+        <p class="mt-2 text-gray-700">Home staging in Newark typically costs between $1,500 and $5,000 depending on home size, whether the property is vacant or occupied, and the length of the staging. Occupied homes are usually less expensive.</p>
+      </details>
+      <details class="bg-white p-4 rounded-lg border border-gray-200">
+        <summary class="font-medium cursor-pointer">Should I stage a vacant or occupied home in Newark?</summary>
+        <p class="mt-2 text-gray-700">Both approaches work well in Newark. Vacant homes benefit from full furniture packages that help buyers visualize the space, while occupied homes often need decluttering, rearranging, and accessory updates.</p>
+      </details>
+      <details class="bg-white p-4 rounded-lg border border-gray-200">
+        <summary class="font-medium cursor-pointer">How long does home staging usually take?</summary>
+        <p class="mt-2 text-gray-700">Most staging projects take 1–3 days once the stager is scheduled. Preparation (decluttering and cleaning) can add more time depending on the home.</p>
+      </details>
+      <details class="bg-white p-4 rounded-lg border border-gray-200">
+        <summary class="font-medium cursor-pointer">What should I look for when choosing a stager in Newark?</summary>
+        <p class="mt-2 text-gray-700">Look for local experience, a portfolio of recent work, clear pricing, positive reviews, and a good understanding of what buyers in the Newark market respond to.</p>
+      </details>
+    </div>
+  </section>
 </BaseLayout>
