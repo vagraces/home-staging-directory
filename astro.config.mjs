@@ -3,7 +3,7 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://homestagingdirectory.com', // placeholder - update later
+  site: 'https://findhomestagers.com',
   integrations: [
     tailwind(),
     sitemap(),
