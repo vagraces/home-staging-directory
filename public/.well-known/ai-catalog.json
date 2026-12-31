@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "name": "Find Home Stagers",
+  "description": "Directory of local home staging companies",
+  "url": "https://findhomestagers.com",
+  "resources": [
+    {
+      "type": "website",
+      "url": "https://findhomestagers.com",
+      "description": "Home staging directory homepage"
+    },
+    {
+      "type": "sitemap",
+      "url": "https://findhomestagers.com/sitemap-index.xml"
+    }
+  ]
+}

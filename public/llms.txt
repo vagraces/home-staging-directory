@@ -1,0 +1,20 @@
+# Find Home Stagers
+
+Directory of local home staging companies.
+
+## About
+Helps homeowners and real estate agents find trusted home stagers by city.
+
+## Main pages
+- [Home](https://findhomestagers.com/)
+- [All Cities](https://findhomestagers.com/cities)
+- [Add Your Company](https://findhomestagers.com/add-your-company)
+- [About](https://findhomestagers.com/about)
+
+## Cities
+- [Austin, TX](https://findhomestagers.com/cities/austin-tx)
+- [Denver, CO](https://findhomestagers.com/cities/denver-co)
+- [Dallas–Fort Worth, TX](https://findhomestagers.com/cities/dallas-fort-worth-tx)
+- [Fairfax, VA](https://findhomestagers.com/cities/fairfax-northern-virginia)
+- [Nashville, TN](https://findhomestagers.com/cities/nashville-tn)
+- [Jacksonville, FL](https://findhomestagers.com/cities/jacksonville-fl)
