@@ -1,0 +1,27 @@
+{
+  "specVersion": "0.9.1",
+  "entries": [
+    {
+      "identifier": "urn:air:findhomestagers:site:homepage",
+      "displayName": "Find Home Stagers",
+      "type": "application/json",
+      "url": "https://findhomestagers.com",
+      "representativeQueries": [
+        "home staging companies near me",
+        "find home stagers",
+        "local home staging directory"
+      ]
+    },
+    {
+      "identifier": "urn:air:findhomestagers:site:cities",
+      "displayName": "Cities Directory",
+      "type": "application/json",
+      "url": "https://findhomestagers.com/cities",
+      "representativeQueries": [
+        "home stagers by city",
+        "austin home staging",
+        "denver home stagers"
+      ]
+    }
+  ]
+}
